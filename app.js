@@ -54,9 +54,16 @@ async function downloadAll(){if(out.length===1)return download(out[0].name,bytes
  const z=new JSZip();for(const o of out)z.file(o.name,o.data,{base64:true});download('Employment Agreements.zip',await z.generateAsync({type:'uint8array'}))}
 function db(){return new Promise((ok,no)=>{const r=indexedDB.open('agreement',1);r.onupgradeneeded=()=>r.result.createObjectStore('tpl');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 async function loadSaved(){try{const s=(await db()).transaction('tpl').objectStore('tpl');for(const c of CO){const r=s.get(c);r.onsuccess=()=>{if(r.result){TPL[c]=r.result;draw()}}}}catch(e){}}
-$('tpl').onchange=async e=>{const bad=[];for(const f of e.target.files){const c=CO.find(c=>f.name.toUpperCase().includes(c));if(!c){bad.push(f.name);continue}
-  TPL[c]=new Uint8Array(await f.arrayBuffer());try{(await db()).transaction('tpl','readwrite').objectStore('tpl').put(TPL[c],c)}catch(x){}}
- e.target.value='';reset();$('msg').textContent=bad.length?'No company code in file name: '+bad.join(', '):''};
+async function keep(name,data,bad){const base=name.split('/').pop(),c=CO.find(c=>base.toUpperCase().includes(c));
+ if(!c||String.fromCharCode(...data.slice(0,5))!=='%PDF-'){bad.push(base);return}
+ TPL[c]=data;try{(await db()).transaction('tpl','readwrite').objectStore('tpl').put(data,c)}catch(x){}}
+$('tpl').onchange=async e=>{const bad=[];for(const f of e.target.files){
+  try{const data=new Uint8Array(await f.arrayBuffer());
+   if(!f.name.toLowerCase().endsWith('.zip')){await keep(f.name,data,bad);continue}
+   const z=await JSZip.loadAsync(data);
+   for(const x of Object.values(z.files))if(!x.dir&&!x.name.startsWith('__MACOSX')&&x.name.toLowerCase().endsWith('.pdf'))await keep(x.name,await x.async('uint8array'),bad);
+  }catch(x){bad.push(f.name)}}
+ e.target.value='';reset();$('msg').textContent=bad.length?'Not loaded: '+bad.join(', '):''};
 draw();loadSaved();
 function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}
  for(const b of document.querySelectorAll('#modes button'))b.className=b.dataset.mode===t?'on':'';}
