@@ -69,4 +69,4 @@ function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setI
  for(const b of document.querySelectorAll('#modes button'))b.className=b.dataset.mode===t?'on':'';}
 for(const b of document.querySelectorAll('#modes button'))b.onclick=()=>theme(b.dataset.mode);
 let saved_t='light';try{saved_t=localStorage.getItem('theme')||'light'}catch(e){}theme(saved_t);
-setTimeout(()=>$('splash').remove(),2000);
+setTimeout(()=>$('splash').remove(),4050);
