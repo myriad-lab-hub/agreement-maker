@@ -5,7 +5,7 @@
 :root[data-theme=dark] .row{border-color:#333858}:root[data-theme=dark] .bad{background:#5a2430}:root[data-theme=dark] small{color:#a9adc8}:root[data-theme=dark] .warn{color:#ffc266}
 :root[data-theme=dark] .main,:root[data-theme=dark] .cos button.on,:root[data-theme=dark] #modes button.on{background:#5566d8;color:#fff}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px}#modes button{padding:6px 10px;font-size:13px}#modes button.on{background:#24306b;color:#fff}
-#splash{position:fixed;inset:0;background:#24306b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9;animation:out .4s 3.6s forwards}
+#splash{position:fixed;inset:0;background:#24306b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9;animation:out .4s 4.3s forwards}
 #splash svg{width:96px;animation:pop .7s ease-out}#splash b{font-size:22px;animation:pop .7s .2s both}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}@keyframes out{to{opacity:0;visibility:hidden}}
 *{box-sizing:border-box}body{font-family:sans-serif;margin:0;padding:14px;background:#f4f5f8;color:#14162a}
@@ -28,4 +28,4 @@ input,textarea{width:100%;margin-bottom:8px}button{background:#fff;color:#14162a
 <button class="main" id="addmany">Add pasted list</button></section>
 <section><div id="count">No names yet</div><div id="list"></div><div class="warn" id="warn"></div>
 <p><button id="clear">Clear list</button></p><button class="main" id="gen" disabled>Generate PDFs</button><div id="msg"></div><div id="files"></div></section>
-<script src="pdf-lib.min.js"></script><script src="fontkit.umd.min.js"></script><script src="jszip.min.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>
+<script src="pdf-lib.min.js"></script><script src="fontkit.umd.min.js"></script><script src="jszip.min.js"></script><script src="data.js"></script><script src="app.js?v=1.1"></script></body></html>
