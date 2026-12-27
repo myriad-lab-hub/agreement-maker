@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agreement Maker</title><style>
+:root[data-theme=dark]{color-scheme:dark}:root[data-theme=dark] body{background:#0e1020;color:#eef0fa}
+:root[data-theme=dark] section{background:#1a1d33}:root[data-theme=dark] input,:root[data-theme=dark] textarea,:root[data-theme=dark] button{background:#262a47;color:#eef0fa;border-color:#40456b}
+:root[data-theme=dark] .row{border-color:#333858}:root[data-theme=dark] .bad{background:#5a2430}:root[data-theme=dark] small{color:#a9adc8}:root[data-theme=dark] .warn{color:#ffc266}
+:root[data-theme=dark] .main,:root[data-theme=dark] .cos button.on,:root[data-theme=dark] #modes button.on{background:#5566d8;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}#modes button{padding:6px 10px;font-size:13px}#modes button.on{background:#24306b;color:#fff}
+#splash{position:fixed;inset:0;background:#24306b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9;animation:out .4s 1.5s forwards}
+#splash svg{width:96px;animation:pop .7s ease-out}#splash b{font-size:22px;animation:pop .7s .2s both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}@keyframes out{to{opacity:0;visibility:hidden}}
+*{box-sizing:border-box}body{font-family:sans-serif;margin:0;padding:14px;background:#f4f5f8;color:#14162a}
+h1{font-size:20px;margin:4px 0 12px}section{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px}
+input,textarea,button{font:inherit;border-radius:8px;border:1px solid #c9ccd8;padding:10px}
+input,textarea{width:100%;margin-bottom:8px}button{background:#fff;color:#14162a}
+.cos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.cos button.on{background:#24306b;color:#fff}
+.main{width:100%;background:#24306b;color:#fff;font-weight:bold}button:disabled{opacity:.4}
+.row{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #eee}.row b{flex:1}.bad{background:#ffe1e1}
+.warn{color:#a15c00;font-size:13px}small{color:#666}</style></head><body>
+<div id="splash"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 6h26l12 12v40H14z"/><path d="M40 6v12h12M22 28h20M22 36h20"/><path d="M22 48l5 5 12-11" stroke="#7ee2a8"/></svg><b>Agreement Maker</b></div>
+<header><h1>Agreement Maker</h1><div id="modes"><button data-mode="light">Light</button> <button data-mode="dark">Dark</button></div></header>
+<section id="tplbox"><b>Templates</b> <small>Load your 4 blank PDFs once on this device.</small><input type="file" id="tpl" accept="application/pdf" multiple><div id="tplstat"></div></section>
+<section><input id="f" placeholder="First name"><input id="m" placeholder="Middle initial (optional)" maxlength="3"><input id="l" placeholder="Last name">
+<div class="cos" id="cos"></div><button class="main" id="add">Add person</button></section>
+<section><textarea id="paste" rows="3" placeholder="Bulk paste: First, MI, Last, Company&#10;Juan, D, Cruz, GTMI"></textarea>
+<button class="main" id="addmany">Add pasted list</button></section>
+<section><div id="count">No names yet</div><div id="list"></div><div class="warn" id="warn"></div>
+<p><button id="clear">Clear list</button></p><button class="main" id="gen" disabled>Generate PDFs</button><div id="msg"></div><div id="files"></div></section>
+<script src="pdf-lib.min.js"></script><script src="fontkit.umd.min.js"></script><script src="jszip.min.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>
