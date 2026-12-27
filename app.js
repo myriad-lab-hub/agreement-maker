@@ -18,7 +18,8 @@ function reset(){out=[];$('files').replaceChildren();$('msg').textContent='';dra
 $('add').onclick=()=>{const p=person($('f').value,$('m').value,$('l').value,sel);if(!p.f||!p.l){$('msg').textContent='Enter first and last name.';return}
  people.push(p);$('f').value=$('m').value=$('l').value='';reset();$('f').focus()};
 $('addmany').onclick=()=>{for(const line of $('paste').value.split('\n')){if(!line.trim())continue;
-  const a=line.split(line.includes('\t')?'\t':',');people.push(person(a[0],a[1],a[2],a[3]))}$('paste').value='';reset()};
+  const a=line.split(line.includes('\t')?'\t':',');
+  if(/^\s*first( name)?\s*$/i.test(a[0])&&/^\s*last( name)?\s*$/i.test(a[2]))continue;people.push(person(a[0],a[1],a[2],a[3]))}$('paste').value='';reset()};
 $('clear').onclick=()=>{if(confirm('Clear all names?')){people=[];reset()}};
 function lines(name,font,size,max){
  const fit=s=>font.widthOfTextAtSize(s,size)<=max;
@@ -37,7 +38,8 @@ function fileName(p,used){
  const base=(p.c+'_'+p.f+' '+p.l+'_Employment Agreement').replace(/[\\/:*?"<>|]/g,'');let n=base,k=2;
  while(used.has(n))n=base+' ('+k+++')';used.add(n);return n+'.pdf';
 }
-$('gen').onclick=async()=>{reset();$('gen').disabled=true;
+const lock=on=>{for(const s of document.querySelectorAll('section'))s.inert=on};
+$('gen').onclick=async()=>{reset();$('gen').disabled=true;lock(true);
  try{const used=new Set(),srcs={};
    for(const [i,p] of people.entries()){$('msg').textContent='Generating '+(i+1)+' of '+people.length+'…';
     srcs[p.c]=srcs[p.c]||await PDFLib.PDFDocument.load(TPL[p.c]);
@@ -46,7 +48,7 @@ $('gen').onclick=async()=>{reset();$('gen').disabled=true;
   const all=el('button',out.length>1?'Download all (ZIP)':'Download PDF',downloadAll);all.className='main';
   $('files').replaceChildren(all,...out.map(o=>{const b=el('button','Save '+o.name,()=>download(o.name,bytes(o.data)));b.style.cssText='width:100%;margin-top:8px';return b}));
  }catch(e){$('msg').textContent='Error: '+e.message}
- $('gen').disabled=false};
+ $('gen').disabled=false;lock(false)};
 const TPL={};
 const bytes=d=>Uint8Array.from(atob(d),c=>c.charCodeAt(0));
 function download(name,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:name.endsWith('.zip')?'application/zip':'application/pdf'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
